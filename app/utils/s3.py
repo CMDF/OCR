@@ -1,6 +1,9 @@
+from pathlib import Path
+
 import requests
 
-def download_file_from_presigned_url(url, save_path):
+
+def download_file_from_presigned_url(url: str, save_path: Path) -> None:
     if not url:
         print(">>> [Error] Invalid URL.")
         return
@@ -9,7 +12,7 @@ def download_file_from_presigned_url(url, save_path):
         with requests.get(url, stream=True) as response:
             response.raise_for_status()
 
-            with open(save_path, 'wb') as f:
+            with open(save_path, "wb") as f:
                 chunk_size = 8192
                 for chunk in response.iter_content(chunk_size=chunk_size):
                     f.write(chunk)
